@@ -19,14 +19,25 @@ After command sequence, any of these:
 * `n` and `p` switch between windows
 * `t` screensaver? ish?
 * `d` detach
-* `%` horizontal split
-* `"` vertical split
-* arrow keys: move between splits
+* `%` horizontal split panes
+* `"` vertical split panes
+* arrow keys: move between panes
+* `,` rename current window
+* `z` (un)fullscreen current pane
+* `C-arrows` resize pane in direction of arrow
+* `:` internal prompt
+
+Internal prompt:
+
+* `set mouse [on|off]` does what it says on the box
 
 Command line:
 
 * `tmux ls` list sessions
 * `tmux attach` attach to the first session
+* `tmux attach -t 0` attach to the session 0
+* `tmux new -s database` create named session
+* `tmux rename-session -t 0 database` rename session
 
 ## nice tools to have
 
