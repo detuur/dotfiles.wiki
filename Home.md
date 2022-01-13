@@ -92,3 +92,24 @@ function mkcdd {
         cd $1
 }
 ```
+
+## shell programming snippets
+
+### check for missing binaries
+
+Got this from https://apt.llvm.org/llvm.sh
+
+```bash
+needed_binaries=(lsb_release wget add-apt-repository)
+missing_binaries=()
+for binary in "${needed_binaries[@]}"; do
+    if ! which $binary &>/dev/null ; then
+        missing_binaries+=($binary)
+    fi
+done
+if [[ ${#missing_binaries[@]} -gt 0 ]] ; then
+    echo "You are missing some tools this script requires: ${missing_binaries[@]}"
+    echo "(hint: apt install lsb-release wget software-properties-common)"
+    exit 4
+fi
+```
